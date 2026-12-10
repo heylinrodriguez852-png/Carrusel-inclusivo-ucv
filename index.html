@@ -76,7 +76,6 @@
 
   <main class="carrusel" aria-roledescription="carrusel" aria-label="Carrusel informativo sobre atención médica universitaria UCV">
     <div class="barra-audio">
-     <button id="btn-siguiente" type="button">Siguiente</button>.
       <button id="btn-escuchar" type="button">🔊 Escuchar esta lámina</button>
       <label style="cursor:pointer;">
         <input type="checkbox" id="chk-auto" checked />
@@ -87,45 +86,43 @@
     <div id="aviso-lector" class="sr-only" aria-live="polite"></div>
 
     <!-- LÁMINA 1 -->
-    <section class="slide activa" data-voz=" Tu mente también importa. Información sobre atención en la Universidad César Vallejo.">
-      <img src="1.jpg" alt=": Tu mente también importa" />
+    <section class="slide activa" data-voz="Lámina 1 de 8. Tu mente también importa en la U. Información sobre atención en la Universidad César Vallejo.">
+      <img src="1.jpg" alt="Lámina 1: Tu mente también importa en la U" />
     </section>
 
     <!-- LÁMINA 2 -->
-    <section class="slide" data-voz=" paso 1 entra a tu trilce paso 2 dirigete a pagina personal luego a bienestar universitario terminas seleccionando reserva citas.">
-      <img src="2.jpg" alt="" />
+    <section class="slide" data-voz="Lámina 2 de 8. Reemplaza este texto por el contenido de tu segunda diapositiva.">
+      <img src="2.jpg" alt="Lámina 2" />
     </section>
 
     <!-- LÁMINA 3 -->
-    <section class="slide" data-voz=" paso 3 selecciona servicio psicologico y presiona nueva cita paso 4 ubica la escuela a la cual perteneces.">
-      <img src="3.jpg" alt="" />
+    <section class="slide" data-voz="Lámina 3 de 8. Reemplaza este texto por el contenido de tu tercera diapositiva.">
+      <img src="3.jpg" alt="Lámina 3" />
     </section>
 
     <!-- LÁMINA 4 -->
-    <section class="slide" data-voz=" paso 5 selecciona el tipo de servicio atencion psicologica o atencion psicopedagogica paso 6 selecciona la modalidad de tu preferencia.">
-      <img src="4.jpg" alt="" />
+    <section class="slide" data-voz="Lámina 4 de 8. Reemplaza este texto por el contenido de tu cuarta diapositiva.">
+      <img src="4.jpg" alt="Lámina 4" />
     </section>
 
     <!-- LÁMINA 5 -->
-    <section class="slide" data-voz=" paso 7 Si elegiste la modalidad presencial deberas de seleccionar tu local de atención
-moche panamericana norte 320 o trujilloavenidalarco 1771 paso 8 Luego selecciona la fecha en la que deseas agendar tu cita ">
-      <img src="5.jpg" alt="" />
+    <section class="slide" data-voz="Lámina 5 de 8. Reemplaza este texto por el contenido de tu quinta diapositiva.">
+      <img src="5.jpg" alt="Lámina 5" />
     </section>
 
     <!-- LÁMINA 6 -->
-    <section class="slide" data-voz=" paso 9 Aparecera todos los horarios y especialistas disponibles paso 10 Elige el que se ajuste a tus horarios
-Por ultimo colocas tu correo y número de celular.">
-      <img src="6.jpg" alt="" />
+    <section class="slide" data-voz="Lámina 6 de 8. Reemplaza este texto por el contenido de tu sexta diapositiva.">
+      <img src="6.jpg" alt="Lámina 6" />
     </section>
 
     <!-- LÁMINA 7 -->
-    <section class="slide" data-voz=" paso 11 Por último podras visualizar los detalles de tu cita tambien puedes acceder atraves de la app de Trilce Ingresas a tu Perfil luego seleccionas Citas . Servicios de salud Luego AGENDAR CITA MÉDICA Y completas los mismos datos.">
-      <img src="7.jpg" alt="" />
+    <section class="slide" data-voz="Lámina 7 de 8. Reemplaza este texto por el contenido de tu séptima diapositiva.">
+      <img src="7.jpg" alt="Lámina 7" />
     </section>
 
     <!-- LÁMINA 8 -->
-    <section class="slide" data-voz=" Universidad César Vallejo. Gracias por informarte.">
-      <img src="8.jpg" alt=": Cierre institucional Universidad César Vallejo" />
+    <section class="slide" data-voz="Lámina 8 de 8. Universidad César Vallejo. Gracias por informarte.">
+      <img src="8.jpg" alt="Lámina 8: Cierre institucional Universidad César Vallejo" />
     </section>
 
     <div class="controles">
@@ -151,7 +148,6 @@ Por ultimo colocas tu correo y número de celular.">
       const texto = slides[indice].getAttribute('data-voz');
       const voz = new SpeechSynthesisUtterance(texto);
       voz.lang = 'es-PE';
-      voz.rate = 0.6
       window.speechSynthesis.speak(voz);
     }
 
@@ -160,14 +156,13 @@ Por ultimo colocas tu correo y número de celular.">
       indice = (nuevo + slides.length) % slides.length;
       slides[indice].classList.add('activa');
       contador.textContent = `${indice + 1} / ${slides.length}`;
-      avisoLector.textContent = `Lámina ${indice + 1};.
+      avisoLector.textContent = `Lámina ${indice + 1} de ${slides.length}`;
       if (chkAuto.checked) leerSlide();
     }
 
     btnEscuchar.addEventListener('click', leerSlide);
     btnAnterior.addEventListener('click', () => cambiar(indice - 1));
     btnSiguiente.addEventListener('click', () => cambiar(indice + 1));
-    setInterval(lerSlide,5000);
   </script>
 </body>
 </html>
