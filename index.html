@@ -1,168 +1,149 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Atención Médica Universitaria - UCV</title>
-  <style>
-    body {
-      margin: 0;
-      font-family: system-ui, sans-serif;
-      background: #0f172a;
-      color: #ffffff;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      min-height: 100vh;
-      padding: 16px;
-    }
-    .carrusel {
-      width: 100%;
-      max-width: 820px;
-      background: #1e293b;
-      border-radius: 16px;
-      padding: 18px;
-      box-shadow: 0 12px 30px rgba(0,0,0,0.4);
-    }
-    .barra-audio {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 12px;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 14px;
-    }
-    button {
-      font-size: 1rem;
-      font-weight: 700;
-      padding: 12px 18px;
-      border: none;
-      border-radius: 10px;
-      cursor: pointer;
-      background: #e11d48;
-      color: #ffffff;
-    }
-    button.secundario {
-      background: #334155;
-    }
-    .slide {
-      display: none;
-    }
-    .slide.activa {
-      display: block;
-    }
-    .slide img {
-      width: 100%;
-      height: auto;
-      border-radius: 12px;
-      display: block;
-    }
-    .controles {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-top: 16px;
-    }
-    .sr-only {
-      position: absolute;
-      width: 1px;
-      height: 1px;
-      overflow: hidden;
-      clip: rect(0,0,0,0);
-    }
-  </style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Atención Médica Universitaria - UCV</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            font-family: system-ui, sans-serif;
+            background: #0f172a;
+            color: #ffffff;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 16px;
+        }
+        .carrusel {
+            width: 100%;
+            max-width: 820px;
+            background: #1e293b;
+            border-radius: 12px;
+            padding: 16px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.4);
+        }
+        .barra-audio {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 14px;
+        }
+        button {
+            padding: 8px 16px;
+            font-weight: 600;
+            cursor: pointer;
+            border-radius: 6px;
+            border: none;
+            background: #e11d48;
+            color: white;
+        }
+        .slide { display: none; text-align: center; }
+        .slide.activa { display: block; }
+        .slide img { width: 100%; height: auto; border-radius: 8px; margin-top: 10px; }
+        .controles {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 14px;
+        }
+    </style>
 </head>
 <body>
 
-  <main class="carrusel" aria-roledescription="carrusel" aria-label="Carrusel informativo sobre atención médica universitaria UCV">
-    <div class="barra-audio">
-      <button id="btn-escuchar" type="button">🔊 Escuchar esta lámina</button>
-      <label style="cursor:pointer;">
-        <input type="checkbox" id="chk-auto" checked />
-        Leer automáticamente al avanzar
-      </label>
-    </div>
+    <main class="carrusel" aria-role="description" aria-label="Carrusel informativo sobre atención médica universitaria">
+        <div class="barra-audio">
+            <button id="btn-siguiente" type="button">Siguiente</button>
+            <button id="btn-escuchar" type="button">👂 Escuchar esta lámina</button>
+            <label style="cursor:pointer;">
+                <input type="checkbox" id="chk-auto" checked> Leer automáticamente al avanzar
+            </label>
+        </div>
 
-    <div id="aviso-lector" class="sr-only" aria-live="polite"></div>
+        <div id="aviso-lector" class="sr-only" aria-live="polite"></div>
 
-    <!-- LÁMINA 1 -->
-    <section class="slide activa" data-voz="Lámina 1 de 8. Tu mente también importa en la U. Información sobre atención en la Universidad César Vallejo.">
-      <img src="1.jpg" alt="Lámina 1: Tu mente también importa en la U" />
-    </section>
+        <!-- Láminas -->
+        <section class="slide activa" data-voz="Paso 1: Entra a tu trilce paso 2 dirígete a pagina personal luego a bienestar universitario">
+            <img src="1.jpg" alt="Paso 1">
+        </section>
 
-    <!-- LÁMINA 2 -->
-    <section class="slide" data-voz="Lámina 2 de 8. Reemplaza este texto por el contenido de tu segunda diapositiva.">
-      <img src="2.jpg" alt="Lámina 2" />
-    </section>
+        <section class="slide" data-voz="Paso 2 Selecciona la opción de servicio atención psicologica y atencion psicopedagogica">
+            <img src="2.jpg" alt="Paso 2">
+        </section>
 
-    <!-- LÁMINA 3 -->
-    <section class="slide" data-voz="Lámina 3 de 8. Reemplaza este texto por el contenido de tu tercera diapositiva.">
-      <img src="3.jpg" alt="Lámina 3" />
-    </section>
+        <section class="slide" data-voz="Paso 3 Selecciona sede trujillo avenida larco 1771">
+            <img src="3.jpg" alt="Paso 3">
+        </section>
 
-    <!-- LÁMINA 4 -->
-    <section class="slide" data-voz="Lámina 4 de 8. Reemplaza este texto por el contenido de tu cuarta diapositiva.">
-      <img src="4.jpg" alt="Lámina 4" />
-    </section>
+        <section class="slide" data-voz="Paso 4 Elige la modalidad presencial deberas seleccionar tu local de atencion panamericana norte 320 o trujillo avenda larco 1771">
+            <img src="4.jpg" alt="Paso 4">
+        </section>
 
-    <!-- LÁMINA 5 -->
-    <section class="slide" data-voz="Lámina 5 de 8. Reemplaza este texto por el contenido de tu quinta diapositiva.">
-      <img src="5.jpg" alt="Lámina 5" />
-    </section>
+        <section class="slide" data-voz="Paso 5 Paso 5 Selecciona la fecha en la que deseas agendar tu cita">
+            <img src="5.jpg" alt="Paso 5">
+        </section>
 
-    <!-- LÁMINA 6 -->
-    <section class="slide" data-voz="Lámina 6 de 8. Reemplaza este texto por el contenido de tu sexta diapositiva.">
-      <img src="6.jpg" alt="Lámina 6" />
-    </section>
+        <section class="slide" data-voz="Paso 6 Aparecera todos los horarios y especialistas disponibles paso 10 Elige el por ultimo colocas tu correo y numero de celular">
+            <img src="6.jpg" alt="Paso 6">
+        </section>
 
-    <!-- LÁMINA 7 -->
-    <section class="slide" data-voz="Lámina 7 de 8. Reemplaza este texto por el contenido de tu séptima diapositiva.">
-      <img src="7.jpg" alt="Lámina 7" />
-    </section>
+        <section class="slide" data-voz="Paso 7 Por ultimo podras visualizar los detalles de tu cita tambien puedes acceder haciendo clic en ver historial">
+            <img src="7.jpg" alt="Paso 7">
+        </section>
 
-    <!-- LÁMINA 8 -->
-    <section class="slide" data-voz="Lámina 8 de 8. Universidad César Vallejo. Gracias por informarte.">
-      <img src="8.jpg" alt="Lámina 8: Cierre institucional Universidad César Vallejo" />
-    </section>
+        <section class="slide" data-voz="Lámina 8: Institución Universidad César Vallejo. Gracias por informarte.">
+            <img src="8.jpg" alt="Paso 8">
+        </section>
 
-    <div class="controles">
-      <button id="btn-anterior" class="secundario" type="button">⬅ Anterior</button>
-      <span id="contador" style="font-weight:bold;">1 / 8</span>
-      <button id="btn-siguiente" type="button">Siguiente ➡</button>
-    </div>
-  </main>
+        <div class="controles">
+            <button id="btn-anterior" class="secundario" type="button">Anterior</button>
+            <span id="contador" style="font-weight:bold;">1 / 8</span>
+            <button id="btn-siguiente-inferior" type="button">Siguiente</button>
+        </div>
+    </main>
 
-  <script>
-    const slides = document.querySelectorAll('.slide');
-    const btnEscuchar = document.getElementById('btn-escuchar');
-    const btnAnterior = document.getElementById('btn-anterior');
-    const btnSiguiente = document.getElementById('btn-siguiente');
-    const chkAuto = document.getElementById('chk-auto');
-    const contador = document.getElementById('contador');
-    const avisoLector = document.getElementById('aviso-lector');
-    let indice = 0;
+    <script>
+        const slides = document.querySelectorAll('.slide');
+        const btnEscuchar = document.getElementById('btn-escuchar');
+        const btnAnterior = document.getElementById('btn-anterior');
+        const btnSiguiente = document.getElementById('btn-siguiente');
+        const btnSiguienteInf = document.getElementById('btn-siguiente-inferior');
+        const chkAuto = document.getElementById('chk-auto');
+        const contador = document.getElementById('contador');
+        let indice = 0;
 
-    function leerSlide() {
-      if (!('speechSynthesis' in window)) return;
-      window.speechSynthesis.cancel();
-      const texto = slides[indice].getAttribute('data-voz');
-      const voz = new SpeechSynthesisUtterance(texto);
-      voz.lang = 'es-PE';
-      window.speechSynthesis.speak(voz);
-    }
+        function leerSlide() {
+            if ('speechSynthesis' in window) {
+                window.speechSynthesis.cancel();
+                const texto = slides[indice].getAttribute('data-voz');
+                const voz = new SpeechSynthesisUtterance(texto);
+                voz.lang = 'es-PE';
+                voz.rate = 0.6;
+                window.speechSynthesis.speak(voz);
+            }
+        }
 
-    function cambiar(nuevo) {
-      slides[indice].classList.remove('activa');
-      indice = (nuevo + slides.length) % slides.length;
-      slides[indice].classList.add('activa');
-      contador.textContent = `${indice + 1} / ${slides.length}`;
-      avisoLector.textContent = `Lámina ${indice + 1} de ${slides.length}`;
-      if (chkAuto.checked) leerSlide();
-    }
+        function cambiar(nuevo) {
+            slides[indice].classList.remove('activa');
+            indice = (nuevo + slides.length) % slides.length;
+            slides[indice].classList.add('activa');
+            contador.textContent = `${indice + 1} / ${slides.length}`;
+            if (chkAuto.checked) {
+                leerSlide();
+            }
+        }
 
-    btnEscuchar.addEventListener('click', leerSlide);
-    btnAnterior.addEventListener('click', () => cambiar(indice - 1));
-    btnSiguiente.addEventListener('click', () => cambiar(indice + 1));
-  </script>
+        btnEscuchar.addEventListener('click', leerSlide);
+        btnAnterior.addEventListener('click', () => cambiar(indice - 1));
+        btnSiguiente.addEventListener('click', () => cambiar(indice + 1));
+        btnSiguienteInf.addEventListener('click', () => cambiar(indice + 1));
+
+        setInterval(() => {
+            cambiar(indice + 1);
+        }, 6000);
+    </script>
 </body>
 </html>
+
