@@ -65,7 +65,7 @@
         <div id="aviso-lector" class="sr-only" aria-live="polite"></div>
 
         <!-- Láminas -->
-        <section class="slide activa" data-voz="Bienvenido">
+        <section class="slide activa" data-voz="Bienvenido tu mente nos importa">
             <img src="1.jpg" alt="Paso 1">
         </section>
 
@@ -120,7 +120,7 @@
                 const texto = slides[indice].getAttribute('data-voz');
                 const voz = new SpeechSynthesisUtterance(texto);
                 voz.lang = 'es-PE';
-                voz.rate = 0.6;
+                voz.rate = 0.4;
                 window.speechSynthesis.speak(voz);
             }
         }
