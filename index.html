@@ -55,6 +55,7 @@
 
     <main class="carrusel" aria-role="description" aria-label="Carrusel informativo sobre atención médica universitaria">
         <div class="barra-audio">
+            <button id="btn-siguiente" type="button">Siguiente</button>
             <button id="btn-escuchar" type="button">👂 Escuchar esta lámina</button>
             <label style="cursor:pointer;">
                 <input type="checkbox" id="chk-auto" checked> Leer automáticamente al avanzar
@@ -121,7 +122,7 @@
                 const texto = slides[indice].getAttribute('data-voz');
                 const voz = new SpeechSynthesisUtterance(texto);
                 voz.lang = 'es-PE';
-                voz.rate = 0.3;
+                voz.rate = 0.4;
                 window.speechSynthesis.speak(voz);
             }
         }
@@ -143,7 +144,7 @@
 
         setInterval(() => {
             cambiar(indice + 1);
-        }, 10000);
+        }, 6000);
     </script>
 </body>
 </html>
